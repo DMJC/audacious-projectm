@@ -246,7 +246,7 @@ GdkGLContext* on_gl_create_context(GtkGLArea* area, gpointer)
     GdkGLContext* context = gdk_window_create_gl_context(window, &error);
     if (!context) { g_clear_error(&error); return nullptr; }
     gdk_gl_context_set_use_es(context, FALSE);
-    gdk_gl_context_set_required_version(context, 3, 2);
+    gdk_gl_context_set_required_version(context, 3, 3);
     gdk_gl_context_set_forward_compatible(context, FALSE);
     return context;
 }
@@ -519,7 +519,7 @@ GtkWidget* create_gl_area() {
     gtk_widget_set_vexpand(area, TRUE);
     gtk_gl_area_set_auto_render(GTK_GL_AREA(area), FALSE);
     gtk_gl_area_set_has_depth_buffer(GTK_GL_AREA(area), TRUE);
-    gtk_gl_area_set_required_version(GTK_GL_AREA(area), 3, 2);
+    gtk_gl_area_set_required_version(GTK_GL_AREA(area), 3, 3);
     gtk_gl_area_set_use_es(GTK_GL_AREA(area), FALSE);
     gtk_widget_set_can_focus(area, TRUE);
     gtk_widget_add_events(area, GDK_KEY_PRESS_MASK);
